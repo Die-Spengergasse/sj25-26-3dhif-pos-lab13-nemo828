@@ -2,14 +2,18 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace Lab13_Busnetz.model
 {
     public class Buslinie
     {
+        [JsonPropertyName("LinienNummer")]
         public string LinienNummer { get; set; }
+        
         public string Fahrer { get; set; }
+        [JsonPropertyName("Haltestellen")]
         public List<Bushaltestelle> bushaltestellen { get; set; }
 
 

@@ -9,9 +9,9 @@ namespace Lab13_Busnetz.model
     public class Bushaltestelle
     {
         public string Name {  get; set; }
-        public DateTime Zeit { get; set; }
+        public String Zeit { get; set; }
 
-        public Bushaltestelle(string _name, DateTime _zeit)
+        public Bushaltestelle(string _name, String _zeit)
         {
             Name = _name;
             Zeit = _zeit;

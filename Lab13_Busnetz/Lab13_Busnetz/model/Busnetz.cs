@@ -8,12 +8,12 @@ namespace Lab13_Busnetz.model
 {
     public class Busnetz
     {
-        public List<Buslinie> Buslinien { get; set; }
+        public List<Buslinien> Buslinien { get; set; }
         public Busnetz() { 
 
-            Buslinien = new List<Buslinie>();
+            Buslinien = new List<Buslinien>();
         }
-        public void AddLinien(Buslinie linie)
+        public void AddLinien(Buslinien linie)
         {
             if (Buslinien.Contains(linie))
             {
@@ -29,7 +29,7 @@ namespace Lab13_Busnetz.model
                 sb.Append("LinienNummer : " +buslinie.LinienNummer);
                 sb.Append(',');
                 sb.Append("Fahrer : " + buslinie.Fahrer);
-                foreach(var b in buslinie.bushaltestellen)
+                foreach(var b in buslinie.Haltestellen)
                 {
                     sb.Append("Name Haltestelle : " + b.Name);
                     sb.Append(",");
@@ -38,6 +38,13 @@ namespace Lab13_Busnetz.model
 
             }
             return sb.ToString();
+        }
+        public List<Haltestellen> getHalteStellteVonFahrer(string _name)
+        {
+            return Buslinien.Where(x => x.Fahrer == _name).SelectMany(buslinie => buslinie.Haltestellen)
+         .ToList();
+
+
         }
     }
 }

@@ -7,31 +7,35 @@ using System.Threading.Tasks;
 
 namespace Lab13_Busnetz.model
 {
-    public class Buslinie
+    public class Buslinien
     {
         [JsonPropertyName("LinienNummer")]
         public string LinienNummer { get; set; }
         
         public string Fahrer { get; set; }
         [JsonPropertyName("Haltestellen")]
-        public List<Bushaltestelle> bushaltestellen { get; set; }
-
-
-        public Buslinie(string _LinienNummer, string _Fahrer)
+        public List<Haltestellen> Haltestellen { get; set; }
+        public Buslinien()
         {
-            bushaltestellen = new List<Bushaltestelle>();
+            Haltestellen = new List<Haltestellen>();
+        }
+
+        public Buslinien(string _LinienNummer, string _Fahrer)
+        {
+            Haltestellen = new List<Haltestellen>();
             LinienNummer = _LinienNummer;
             Fahrer = _Fahrer;
 
 
         }
-        public void AddHaltestelle(Bushaltestelle _Bushaltestelle)
+        public void AddHaltestelle(Haltestellen _Bushaltestelle)
         {
-            if (bushaltestellen.Contains(_Bushaltestelle))
+            if (Haltestellen.Contains(_Bushaltestelle))
             {
                 throw new Exception("HAltestelle schon in der Liste.");
             }
-            bushaltestellen.Add(_Bushaltestelle);
+            Haltestellen.Add(_Bushaltestelle);
         }
+        
     }
 }
